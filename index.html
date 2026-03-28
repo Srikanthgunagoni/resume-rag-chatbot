@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>AI Resume Assistant</title>
+
+```
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #343541;
+        color: white;
+    }
+
+    .header {
+        text-align: center;
+        padding: 15px;
+        background: #202123;
+        font-size: 20px;
+    }
+
+    .sub {
+        font-size: 12px;
+        color: #ccc;
+    }
+
+    .chat-container {
+        width: 100%;
+        max-width: 800px;
+        margin: auto;
+        height: 90vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .messages {
+        flex: 1;
+        padding: 20px;
+        overflow-y: auto;
+    }
+
+    .message {
+        margin: 10px 0;
+        padding: 12px 15px;
+        border-radius: 10px;
+        max-width: 70%;
+        line-height: 1.5;
+        white-space: pre-wrap;
+    }
+
+    .user {
+        background: #19c37d;
+        align-self: flex-end;
+        color: black;
+    }
+
+    .bot {
+        background: #444654;
+        align-self: flex-start;
+    }
+
+    .input-area {
+        display: flex;
+        padding: 10px;
+        background: #202123;
+    }
+
+    input {
+        flex: 1;
+        padding: 10px;
+        border: none;
+        outline: none;
+        border-radius: 5px;
+    }
+
+    button {
+        margin-left: 10px;
+        padding: 10px 15px;
+        background: #19c37d;
+        border: none;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+
+    button:hover {
+        background: #13a463;
+    }
+</style>
+```
+
+</head>
+
+<body>
+
+<div class="header">
+    AI Resume Assistant 🤖
+    <div class="sub">Ask anything about Srikanth</div>
+</div>
+
+<div class="chat-container">
+
+```
+<div class="messages" id="messages"></div>
+
+<div class="input-area">
+    <input type="text" id="query" placeholder="Ask something..." />
+    <button id="sendBtn">Send</button>
+</div>
+```
+
+</div>
+
+<script>
+const sendBtn = document.getElementById("sendBtn");
+const queryInput = document.getElementById("query");
+const messages = document.getElementById("messages");
+
+sendBtn.onclick = askQuestion;
+
+queryInput.addEventListener("keypress", function(e) {
+    if (e.key === "Enter") {
+        askQuestion();
+    }
+});
+
+async function askQuestion() {
+    let query = queryInput.value.trim();
+    if (!query) return;
+
+    // show user message
+    messages.innerHTML += `<div class="message user">${query}</div>`;
+
+    // disable button
+    sendBtn.disabled = true;
+
+    // loading message
+    let loadingId = "loading-" + Date.now();
+    messages.innerHTML += `<div class="message bot" id="${loadingId}">Thinking...</div>`;
+
+    messages.scrollTop = messages.scrollHeight;
+
+    try {
+        let response = await fetch(`http://127.0.0.1:8000/ask?query=${encodeURIComponent(query)}`);
+        let data = await response.json();
+
+        // replace loading with response
+        document.getElementById(loadingId).innerHTML =
+            formatAnswer(data.answer);
+    } catch (error) {
+        document.getElementById(loadingId).innerHTML =
+            "⚠️ Error connecting to server";
+    }
+
+    // enable button and clear input
+    sendBtn.disabled = false;
+    queryInput.value = "";
+
+    messages.scrollTop = messages.scrollHeight;
+}
+
+// format answer nicely
+function formatAnswer(text) {
+    return text
+        .replace(/\n/g, "<br>")
+        .replace(/\*/g, "•");
+}
+</script>
+
+</body>
+</html>

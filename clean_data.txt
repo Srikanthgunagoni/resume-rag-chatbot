@@ -1,0 +1,70 @@
+Name: Srikanth Gunagoni
+
+Role: Software Engineer
+
+Summary:
+Chatbot Developer with 1.5+ years of experience in Conversational AI, WhatsApp Business API (WABA), and enterprise bot development. Experienced in designing, deploying, and maintaining AI-powered virtual assistants, integrating REST APIs, configuring webhooks, and implementing customer engagement tracking. Strong in debugging, production support, and optimizing conversational workflows.
+
+Technical Skills:
+
+Programming Languages:
+JavaScript, Python, SQL, Java
+
+Web Technologies:
+HTML, CSS, ReactJS, Node.js, Express.js
+
+Database:
+MongoDB
+
+Platforms & Tools:
+Twixor, Kore.ai, Postman, MongoDB Atlas, Visual Studio Code, Git
+
+Kore.ai Skills:
+API Integration, NLP, Bot Configuration, Webhooks, REST APIs, Dialog Tasks, Entity Configuration, Context Variables
+
+Other Skills:
+FastAPI (Basics), JSON, Debugging, Troubleshooting
+
+Experience:
+
+Software Engineer – Kologic.ai (Kore.ai Platform)
+Duration: Oct 2024 – Present
+Location: Hyderabad, Telangana
+
+Responsibilities:
+- Designed and deployed AI-powered virtual assistants in banking and travel domains
+- Configured dialog tasks, intents, entities, and script nodes
+- Implemented agent transfer workflows
+- Integrated third-party APIs using webhooks
+- Used Google Maps API for distance and travel time
+- Tested APIs using Thunder Client and Postman
+- Developed feedback systems (CSAT, NPS, Like/Dislike)
+- Improved conversation flows and intent recognition
+
+Chatbot Developer – Inswit (Twixor Platform)
+Duration: Nov 2025 – Present
+Location: Chennai, Tamil Nadu
+
+Responsibilities:
+- Built WhatsApp automation solutions for healthcare domain
+- Designed CTA-based messaging flows with tracking
+- Implemented agent transfer workflows
+- Integrated third-party APIs
+
+Projects:
+
+Allied Bank Virtual Assistant (Kore.ai)
+- Developed chatbot for balance inquiry and account support
+- Implemented agent transfer and callback features
+- Configured feedback systems (CSAT, NPS)
+- Used script nodes for custom logic
+
+Education:
+B.Tech – Electronics & Communication Engineering
+Vardhaman College of Engineering, Hyderabad
+Completed: April 2024
+
+Certifications:
+- Agentic AI – Kore.ai
+- Contact Center AI – Kore.ai
+- Automation AI
